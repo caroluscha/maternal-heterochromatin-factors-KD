@@ -1,0 +1,9 @@
+Library	Tissue	RNAi	Replicate	Genome	miRNA_Library	other_ncRNA_Library	TE_consensus_Library	Sample	Group
+DBCC052A01	ova	piwi	rep1	dmel-all-chromosome-r6.61.fasta	dmel_mature_DNA.fasta	dmel-all-ncRNA-r6.54_nomiRNA.fasta	dmel_transposon_sequence_set.fasta	piwi_ova_rep1	piwi_ova
+DBCC052A02	ova	piwi	rep2	dmel-all-chromosome-r6.61.fasta	dmel_mature_DNA.fasta	dmel-all-ncRNA-r6.54_nomiRNA.fasta	dmel_transposon_sequence_set.fasta	piwi_ova_rep2	piwi_ova
+DBCC052A03	ova	nos	rep1	dmel-all-chromosome-r6.61.fasta	dmel_mature_DNA.fasta	dmel-all-ncRNA-r6.54_nomiRNA.fasta	dmel_transposon_sequence_set.fasta	nos_ova_rep1	nos_ova
+DBCC052A04	ova	nos	rep2	dmel-all-chromosome-r6.61.fasta	dmel_mature_DNA.fasta	dmel-all-ncRNA-r6.54_nomiRNA.fasta	dmel_transposon_sequence_set.fasta	nos_ova_rep2	nos_ova
+DBCC052A05	emb_unfer	piwi	rep1	dmel-all-chromosome-r6.61.fasta	dmel_mature_DNA.fasta	dmel-all-ncRNA-r6.54_nomiRNA.fasta	dmel_transposon_sequence_set.fasta	piwi_emb_unfer_rep1	piwi_emb_unfer
+DBCC052A06	emb_unfer	piwi	rep2	dmel-all-chromosome-r6.61.fasta	dmel_mature_DNA.fasta	dmel-all-ncRNA-r6.54_nomiRNA.fasta	dmel_transposon_sequence_set.fasta	piwi_emb_unfer_rep2	piwi_emb_unfer
+DBCC052A07	emb_unfer	nos	rep1	dmel-all-chromosome-r6.61.fasta	dmel_mature_DNA.fasta	dmel-all-ncRNA-r6.54_nomiRNA.fasta	dmel_transposon_sequence_set.fasta	nos_emb_unfer_rep1	nos_emb_unfer
+DBCC052A08	emb_unfer	nos	rep2	dmel-all-chromosome-r6.61.fasta	dmel_mature_DNA.fasta	dmel-all-ncRNA-r6.54_nomiRNA.fasta	dmel_transposon_sequence_set.fasta	nos_emb_unfer_rep2	nos_emb_unfer

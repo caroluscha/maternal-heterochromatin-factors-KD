@@ -1,0 +1,45 @@
+# Large sequencing / alignment / reference files (kept on the HPC, not GitHub)
+*.fastq
+*.fq
+*.fastq.gz
+*.fq.gz
+*.bam
+*.bai
+*.sam
+*.cram
+*.crai
+*.bw
+*.bigwig
+*.bedgraph
+*.bdg
+*.fa
+*.fasta
+*.fa.gz
+*.fasta.gz
+*.fai
+*.2bit
+*.amb
+*.ann
+*.bwt
+*.pac
+*.sa
+*.bt2
+*.ebwt
+*.ebwtl
+*.gz
+
+# Raw reads and genome folders (structure kept via .gitkeep)
+*/data/raw_reads/*
+reference/genomes/*
+!.gitkeep
+
+# HPC job logs
+*.out
+*.err
+slurm-*.out
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.ipynb_checkpoints/
