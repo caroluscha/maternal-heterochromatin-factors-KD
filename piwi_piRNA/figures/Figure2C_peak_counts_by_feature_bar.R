@@ -1,6 +1,6 @@
 # Organized from: raw/scripts/make_plots/piwipaper_Figure2C_peaks_features_TEclass_overlap_bar.R
 # STATUS: reviewed (Dec 30, 2026)
-# TE family peak-count tables (TE_fam_peak_counts_<condition>.txt) are written by chip-seq step 11c, not here
+# Input:  ../chip-seq/processed/peaks/<condition>_narrow/ peaks split by feature (ChIP 10) and TE family assignments (ChIP 11b)
 library(dplyr)
 library(data.table)
 library(ggplot2)

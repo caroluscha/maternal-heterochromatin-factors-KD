@@ -13,7 +13,7 @@
 # Input:  ../processed/genome_alignments/<lib>_mappedtodmel-all-chromosome-r6.61.sorted.bam from 03
 #         ../../../reference/annotations/dmel-all-chromosome-r6.61.fasta_rm.saf
 # Output: ../processed/featcounts/<lib>_mappedtodmel-all-chromosome-r6.61_featcounts_repeat_chip.txt
-#         -> 05b/07a TE enrichment (Fig S2, S9-S10, S14), Fig 2C, 11c, TE copy number estimate (15)
+#         -> 05b/07a TE enrichment (Fig S2, S9-S10, S14), TE copy number estimate (15)
 # Multi-mapping and overlapping reads are counted as fractions (-M -O --fraction)
 
 set -euo pipefail

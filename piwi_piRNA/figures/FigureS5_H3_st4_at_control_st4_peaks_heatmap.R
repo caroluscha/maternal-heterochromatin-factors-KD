@@ -35,7 +35,6 @@ ver <- ""
 heatmatrix_dir <- paste0("../chip-seq/processed/heatmatrix/", peaks, "_narrow_heatmat/")
 out_plots_dir <- "../plots/"
 dir.create(out_plots_dir, showWarnings = FALSE)
-peaks_dir <- paste0("../chip-seq/processed/peaks/", peaks, "_narrow/")   # possible phantom peak lists are saved here
 
 ### Files ###
 heatmat_files <- list.files(heatmatrix_dir, pattern = "_wind5kb_bin1bp.mat.gz")
@@ -48,15 +47,10 @@ wind_size <- 1000
 order_wind_size <- 150
 indent_bins <- 100 
 
-# Possible phantom peaks: H3 enrichment averaged over the center window reaches the cutoff
-phantom_wind_size <- 150
-phantom_enrich_cutoff <- 0.5
-
 # Initialize master variables to lock in the sorting order across all panels
 ht_list <- NULL
 master_row_names <- NULL
 master_split_factor <- NULL
-peak_name_lookup <- c()   # chr_start_end -> peak name (BED column 4), for the phantom peak lists
 
 for (i in seq_along(geno_groups)) {
   geno <- geno_groups[i]
@@ -72,7 +66,6 @@ for (i in seq_along(geno_groups)) {
     
     # Create unique row names from BED coordinates (chr_start_end)
     region_ids <- paste(tab[[1]], tab[[2]], tab[[3]], sep = "_")
-    peak_name_lookup[region_ids] <<- tab[[4]]
     
     # Drop the first 6 BED columns so we only cluster actual signal
     mat <- as.matrix(tab[, 7:ncol(tab)])
@@ -148,34 +141,6 @@ for (i in seq_along(geno_groups)) {
   }
   # -----------------------------
   
-  # --- POSSIBLE PHANTOM PEAKS ---
-  # Mean H3 enrichment in the center phantom_wind_size bp of each peak
-  ph_center <- round(ncol(final_mat) / 2)
-  ph_half <- floor(phantom_wind_size / 2)
-  ph_cols <- (ph_center - ph_half + 1):(ph_center + ph_half)
-  center_means <- rowMeans(final_mat[, ph_cols], na.rm = TRUE)
-  phantom_idx <- which(center_means >= phantom_enrich_cutoff)
-  
-  # Row names are chr_start_end; take start/end from the right since chr names can contain "_"
-  ph_ids <- rownames(final_mat)[phantom_idx]
-  phantom_tab <- data.table(
-    chr = sub("_[0-9]+_[0-9]+$", "", ph_ids),
-    start = as.integer(sub("^.*_([0-9]+)_[0-9]+$", "\\1", ph_ids)),
-    end = as.integer(sub("^.*_", "", ph_ids)),
-    peak_name = unname(peak_name_lookup[ph_ids]),
-    category = as.character(split_factor[phantom_idx]),
-    center_mean_enrich = round(center_means[phantom_idx], 3)
-  )
-  
-  cat("\n", geno_group_label, ": ", nrow(phantom_tab), " of ", nrow(final_mat),
-      " peaks have mean enrichment >= ", phantom_enrich_cutoff, " in the center ",
-      phantom_wind_size, "bp (possible phantom peaks)\n", sep = "")
-  print(table(factor(phantom_tab$category, levels = levels(split_factor))))
-  
-  phantom_file <- file.path(peaks_dir, paste0(peaks, "_peaks_", geno, "_enrich_possible_phantom_peaks.bed"))
-  fwrite(phantom_tab, phantom_file, sep = "\t", col.names = FALSE)
-  cat("Saved:", phantom_file, "\n")
-  # ------------------------------
   
   profile_mat <- cbind(
     "TE"           = colMeans(TE_data$matrix, na.rm = TRUE),

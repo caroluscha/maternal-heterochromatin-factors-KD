@@ -2,7 +2,6 @@
 # Input:  ../../reference/tables/nos_piwi_<stage>_diff_express_all_star.txt (RNA-seq 07a)
 #         ../../reference/annotations/feature_beds/dmel-all-r6.61_coding_genes_only.bed; ../../reference/tables/maternal_decay_only_gene_list.txt
 # Output: ../../reference/tables/piwi_vs_nos_DE_genes_by_stage.txt (one row per gene per stage) -> Fig S22
-#         ../../reference/tables/piwi_vs_nos_DE_genes_summary.txt (one row per gene)
 # Organized from: raw/scripts/processing_data/extract_DE_genes_nos_piwi.R
 # STATUS: reviewed (Dec 30, 2026)
 library(data.table)
@@ -19,7 +18,6 @@ coding_gene_list_file <- "dmel-all-r6.61_coding_genes_only.bed"
 maternal_decay_gene_list_file <- "maternal_decay_only_gene_list.txt"
 
 out_file_long <- "piwi_vs_nos_DE_genes_by_stage.txt"      # one row per gene per stage
-out_file_wide <- "piwi_vs_nos_DE_genes_summary.txt"       # one row per gene
 
 ### Open files ###
 coding_gene_list_tab <- fread(file.path(anno_dir, "feature_beds", coding_gene_list_file))
@@ -76,22 +74,3 @@ setorder(de_tab, stage, direction, padj)
 
 ### Long table: one row per gene per stage ###
 fwrite(de_tab, file.path(tables_dir, out_file_long), sep = "\t")
-
-### Wide summary: one row per gene, which stages and direction ###
-# Each stage column is "Up", "Down" or blank
-summary_tab <- dcast(de_tab, Geneid + maternal_decay ~ stage,
-                     value.var = "direction",
-                     fun.aggregate = function(x) if (length(x)) sub(" in piwi KD", "", x[1]) else "",
-                     fill = "")
-stage_cols <- intersect(stages_labels, names(summary_tab))
-summary_tab[, n_stages_DE := rowSums(.SD != ""), .SDcols = stage_cols]
-summary_tab[, stages_DE := apply(.SD, 1, function(r) paste(stage_cols[r != ""], collapse = "; ")),
-            .SDcols = stage_cols]
-setorder(summary_tab, -n_stages_DE, Geneid)
-
-fwrite(summary_tab, file.path(tables_dir, out_file_wide), sep = "\t")
-
-### Quick counts to the console ###
-print(de_tab[, .N, by = .(stage, direction)][order(stage, direction)])
-message("Wrote ", nrow(de_tab), " rows to ", out_file_long,
-        " and ", nrow(summary_tab), " genes to ", out_file_wide)

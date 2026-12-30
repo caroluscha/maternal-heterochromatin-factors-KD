@@ -33,12 +33,6 @@ input_file <- args$input_file
 medcov_file <- args$medcov_file
 enr_out <- args$enr_out
 
-###variable set for testing script
-# chip_file <- "../outbed/20kb/DBKW013B2_mappedtodmel-all-chromosome-r6.61_20kb_sorted_counts.bed"
-# input_file <- "../outbed/20kb/DBKW013B2i_mappedtodmel-all-chromosome-r6.61_20kb_sorted_counts.bed"
-# medcov_file <- "../../../ref_files/tables/dmel_chip_median_cov_20kb.txt"
-# enr_out <- "test.enrich"
-
 #series of checks to make sure arguments are inputed correctly with error messages
 if (is.null(chip_file) || length(chip_file) == 0 ||
     is.null(input_file) || length(input_file) == 0) {

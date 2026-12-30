@@ -75,7 +75,7 @@ All paths are relative, so run each script from its own folder (for example `cd 
 | 3A | `Figure3A_H3K9me3_genome_wide_knockdowns_st5.R` | 20 kb enrichment (ChIP 08a), feature density (setup 08) |
 | 3B | `Figure3B_TE_H3K9me3_enrichment_heatmap.R` | TE family enrichment (ChIP 08a) |
 | 4A | `Figure4A_st5_peaks_knockdowns_heatmap.R` | deepTools matrices (ChIP 13) |
-| 4B | `Figure4B_peak_counts_by_feature_bar.R` | peaks by feature (ChIP 11), TE family peak counts (ChIP 12c) |
+| 4B | `Figure4B_peak_counts_by_feature_bar.R` | peaks by feature (ChIP 11), TE family assignments (ChIP 12b) |
 | 4C | `Figure4C_peak_width_box.R` | peaks (ChIP 10) |
 | S1, S2 | `FigureS1_replicate_enrich_correlation_by_cluster.R`, `FigureS2_replicate_enrich_by_cluster_heatmap.R` | 10 kb enrichment per library (ChIP 07a), window clusters |
 | S3–S4 | `FigureS3_S4_chip_input_coverage_by_cluster_box.R` | 10 kb coverage (ChIP 04), window clusters |
@@ -88,7 +88,7 @@ All paths are relative, so run each script from its own folder (for example `cd 
 |---|---|---|
 | 1A, 1B | `Figure1A_H3K9me3_genome_wide_st4.R`, `Figure1B_H3K9me3_genome_wide_st5.R` | 20 kb enrichment (ChIP 08a), feature density (setup 08) |
 | 1C, 1D, 2A, 2B | `Figure1C_*`, `Figure1D_*`, `Figure2A_*`, `Figure2B_*_heatmap.R` | deepTools matrices (ChIP 12) |
-| 2C | `Figure2C_peak_counts_by_feature_bar.R` | peaks by feature (ChIP 10), TE family peak counts (ChIP 11c) |
+| 2C | `Figure2C_peak_counts_by_feature_bar.R` | peaks by feature (ChIP 10), TE family assignments (ChIP 11b) |
 | 2D–F | `Figure2DEF_peak_overlap_venn.R` | peak overlaps (ChIP 13) |
 | 3A | `Figure3A_TE_peaks_piRNA_bar.R` | TE master table (integrative 01) |
 | 3B | `Figure3B_ovary_egg_piRNA_dot.R` | piRNA abundance (small RNA 11a) |
