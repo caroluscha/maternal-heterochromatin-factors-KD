@@ -29,7 +29,8 @@
 *.gz
 
 # Raw reads and genome folders (structure kept via .gitkeep)
-*/data/raw_reads/*
+**/data/raw_reads/*
+**/processed/*
 reference/genomes/*
 !.gitkeep
 
